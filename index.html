@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <script>
+if (localStorage.getItem("login") !== "true") {
+  window.location.href = "login.html";
+}
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopi Kenangan - Nikmatnya Masa Lalu</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <nav class="navbar">
+        <li><a href="#" onclick="logout()">Logout</a></li>
+        <div class="logo"><i class="fas fa-mug-hot"></i> Kopi<span>Kenangan</span></div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Beranda</a></li>
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#order">Pesan</a></li>
+        </ul>
+        <div class="menu-toggle">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Secangkir Kopi,<br>Sejuta Kenangan</h1>
+            <p>Racikan kopi terbaik dengan suasana hangat yang mengingatkanmu pada masa-masa indah.</p>
+            <a href="#menu" class="btn-primary">Lihat Menu</a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">Tentang Kami</h2>
+            <div class="about-wrapper">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tentang Kopi Kenangan">
+                </div>
+                <div class="about-text">
+                    <h3>Kopi dengan Cerita</h3>
+                    <p>Di <strong>Kopi Kenangan</strong>, kami percaya bahwa kopi bukan hanya minuman, melainkan jembatan untuk mengingat kenangan indah. Kami menyeduh biji kopi pilihan dari dataran tinggi untuk menciptakan rasa yang konsisten.</p>
+                    <p>Suasana cafe kami dirancang dengan nuansa vintage yang cozy, cocok untuk bercengkerama dengan teman atau sekadar menikmati waktu sendiri.</p>
+                    <ul class="features">
+                        <li><i class="fas fa-check"></i> Biji Kopi 100% Arabika</li>
+                        <li><i class="fas fa-check"></i> Suasana Nyaman</li>
+                        <li><i class="fas fa-check"></i> Wifi Gratis</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Menu Favorit</h2>
+            <div class="menu-tabs">
+                <button class="tab-btn active" data-target="all">Semua</button>
+                <button class="tab-btn" data-target="coffee">Kopi</button>
+                <button class="tab-btn" data-target="food">Makanan</button>
+            </div>
+            <div class="menu-grid">
+                <!-- Item Kopi 1 -->
+                <div class="menu-card" data-category="coffee">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Kopi Susu Aren">
+                    </div>
+                    <div class="card-body">
+                        <h3>Kopi Kenangan Mantan</h3>
+                        <p>Kopi hitam pekat dengan susu segar dan gula aren asli.</p>
+                        <div class="card-footer">
+                            <span class="price">Rp 25.000</span>
+                            <button class="btn-add" onclick="addToCart('Kopi Kenangan Mantan', 25000)">Tambah</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item Kopi 2 -->
+                <div class="menu-card" data-category="coffee">
+                    <div class="card-img">
+                        <img src="images/kopi1.jpg" alt="Kopi Kenangan Mantan">
+                    </div>
+                    <div class="card-body">
+                        <h3>Espresso Pahit</h3>
+                        <p>Espresso murni dengan aroma khas kopi hitam.</p>
+                        <div class="card-footer">
+                            <span class="price">Rp 18.000</span>
+                            <button class="btn-add" onclick="addToCart('Espresso Pahit', 18000)">Tambah</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item Kopi 3 -->
+                <div class="menu-card" data-category="coffee">
+                    <div class="card-img">
+                        <img src="images/kopi2.jpg" alt="Cappuccino">
+                    </div>
+                    <div class="card-body">
+                        <h3>Cappuccino Lembut</h3>
+                        <p>Perpaduan espresso, susu steamed, dan busa lembut.</p>
+                        <div class="card-footer">
+                            <span class="price">Rp 28.000</span>
+                            <button class="btn-add" onclick="addToCart('Cappuccino Lembut', 28000)">Tambah</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item Makanan 1 -->
+                <div class="menu-card" data-category="food">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1559305616-3f99cd43e353?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Roti Bakar">
+                    </div>
+                    <div class="card-body">
+                        <h3>Roti Bakar Nenek</h3>
+                        <p>Roti tawar panggang dengan selai cokelat klasik.</p>
+                        <div class="card-footer">
+                            <span class="price">Rp 18.000</span>
+                            <button class="btn-add" onclick="addToCart('Roti Bakar Nenek', 18000)">Tambah</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order" class="section">
+        <div class="container">
+            <h2 class="section-title">Pesan Antar</h2>
+            <div class="order-wrapper">
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label>Nama Pemesan</label>
+                        <input type="text" id="nama" required placeholder="Nama Anda">
+                    </div>
+                    <div class="form-group">
+                        <label>Alamat Pengiriman</label>
+                        <textarea id="alamat" required placeholder="Jl. Contoh No. 1"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Pesanan Anda</label>
+                        <div id="cart-summary">
+                            <p class="empty-msg">Keranjang masih kosong.</p>
+                        </div>
+                    </div>
+                    <div class="form-total">
+                        <h3>Total: Rp <span id="totalPrice">0</span></h3>
+                    </div>
+                    <button type="submit" class="btn-submit">Pesan Sekarang</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Kopi<span>Kenangan</span></div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p>&copy; 2023 Kopi Kenangan. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Notifikasi Toast -->
+    <div id="toast">Item ditambahkan ke keranjang!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>

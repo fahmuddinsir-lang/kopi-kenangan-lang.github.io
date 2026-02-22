@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Login Kopi Kenangan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins, sans-serif;
+}
+
+/* BACKGROUND CAFE */
+body{
+  height:100vh;
+  background: url("https://images.unsplash.com/photo-1511920170033-f8396924c348") no-repeat center/cover;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* DARK OVERLAY */
+.overlay{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+}
+
+/* LOGIN CARD */
+.login-box{
+  position:relative;
+  background:rgba(255,255,255,0.95);
+  width:380px;
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.3);
+  text-align:center;
+  animation: fadeIn 1s ease forwards;
+}
+
+/* ANIMASI */
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.9);}
+  to{opacity:1; transform:scale(1);}
+}
+
+.login-box h2{
+  color:#6f4e37;
+  margin-bottom:10px;
+  font-size:24px;
+}
+
+.login-box p{
+  font-size:13px;
+  color:#777;
+  margin-bottom:20px;
+}
+
+/* INPUT */
+.input-box{
+  position:relative;
+  margin:15px 0;
+}
+
+.input-box input{
+  width:100%;
+  padding:12px 40px 12px 12px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  outline:none;
+  transition:0.3s;
+}
+
+.input-box input:focus{
+  border-color:#6f4e37;
+  box-shadow:0 0 5px #6f4e37;
+}
+
+/* ICON */
+.input-box i{
+  position:absolute;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#6f4e37;
+  cursor:pointer;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  padding:12px;
+  background:#6f4e37;
+  color:white;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#d4a373;
+  color:black;
+}
+
+/* FOOTER */
+.footer-text{
+  margin-top:15px;
+  font-size:12px;
+  color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="login-box">
+  <h2>☕ Kopi Kenangan</h2>
+  <p>Login untuk melihat menu spesial</p>
+
+  <div class="input-box">
+    <input id="user" placeholder="Username">
+    <i class="fa fa-user"></i>
+  </div>
+
+  <div class="input-box">
+    <input id="pass" type="password" placeholder="Password">
+    <i class="fa fa-eye" onclick="showPass()"></i>
+  </div>
+
+  <button onclick="login()">Login</button>
+
+  <p class="footer-text">© Kopi Kenangan Premium Cafe</p>
+</div>
+
+<script>
+function showPass(){
+  let p = document.getElementById("pass");
+  p.type = (p.type === "password") ? "text" : "password";
+}
+
+function login(){
+  let u = document.getElementById("user").value;
+  let p = document.getElementById("pass").value;
+
+  if(u=="admin" && p=="1234"){
+    localStorage.setItem("login","true");
+    alert("Login berhasil!");
+    window.location.href="index.html";
+  } else {
+    alert("Username atau Password salah!");
+  }
+}
+</script>
+
+</body>
+</html>
